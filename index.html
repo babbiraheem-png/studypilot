@@ -1324,6 +1324,82 @@ body.sp-dark-blue #sp-display-panel button.sp-theme-choice{background:#102139;co
 body.sp-dark-blue #sp-display-panel button.sp-theme-choice[aria-pressed=true]{background:#24517d;border-color:#75afe6}
 @media(max-width:680px){#sp-display-settings{margin-left:auto;align-self:center}#sp-display-toggle{padding:9px 11px;font-size:12px;min-height:38px}#sp-display-panel{top:44px;right:0;z-index:100001}}
 
+
+/* Mobile AI Tutor input visibility fix — keep the question field and Send action visible. */
+@media (max-width: 680px) {
+  #chat .sp-tutor-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  #chat .sp-tutor-window {
+    display: flex !important;
+    flex-direction: column !important;
+    height: calc(100dvh - 220px) !important;
+    min-height: 300px !important;
+    max-height: calc(100dvh - 170px) !important;
+    overflow: hidden !important;
+  }
+  #chat .sp-tutor-window .messages {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  #chat .sp-tutor-quick {
+    flex: 0 0 auto !important;
+    max-height: 92px;
+    overflow-y: auto;
+  }
+  #chat .sp-tutor-input {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 8 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    padding: 10px !important;
+    padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    background: #fff !important;
+    border-top: 1px solid #dce8f7 !important;
+  }
+  #chat .sp-tutor-input input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 11px 12px !important;
+    font-size: 16px !important;
+    border: 1px solid #b9d2ee !important;
+    background: #fff !important;
+    color: #172b45 !important;
+  }
+  #chat .sp-tutor-input #visualChatBtn,
+  #chat .sp-tutor-input #sendChatBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+    padding: 9px 11px !important;
+    white-space: nowrap !important;
+  }
+  #chat .sp-tutor-input #sendChatBtn {
+    min-width: 66px !important;
+  }
+}
+@media (max-width: 380px) {
+  #chat .sp-tutor-input {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  #chat .sp-tutor-input #visualChatBtn {
+    display: none !important;
+  }
+}
+
 </style>
 <!-- Render LaTeX maths in AI Tutor and chapter explanations. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css" crossorigin="anonymous" />
