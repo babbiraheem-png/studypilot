@@ -26,8 +26,7 @@
 }
 </script>
 <title>StudyPilot — AI Study Tutor, Revision & Practice</title>
-<!-- Public science-fair mode: show the main workspace without requiring sign-in.
-     Account and password-recovery handlers remain available for later reactivation. -->
+<!-- Main StudyPilot learning workspace. -->
 <style>
 :root{
   --bg:#f6f0e6;--panel:#fffdf8;--panel2:#eef5ff;--text:#1c2a3a;--muted:#6d7a89;
@@ -151,8 +150,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   background:linear-gradient(90deg,#edf4ff,#f5fbff);color:#245da9;border-color:#d8e6fa;
   box-shadow:inset 3px 0 #3578d4,0 8px 22px rgba(63,91,125,.07)
 }
-.nav .nav-visitor-link{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #d9e7f8;border-radius:12px;background:#f5f9ff;color:#2b68b4;text-decoration:none;font-size:13px;font-weight:800;transition:.18s ease}
-.nav .nav-visitor-link:hover{background:#eaf3ff;transform:translateX(2px)}
 .side-bottom{position:absolute;bottom:20px;left:16px;right:16px}
 .profile{
   padding:13px;border:1px solid var(--line);background:#fffdf8;border-radius:15px;
@@ -855,47 +852,6 @@ input:focus,textarea:focus,select:focus{
 .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.3rem 0}
 .katex{font-size:1.04em}
 
-/* StudyPilot science-fair approval gate */
-#studypilotQrAccessLayer{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;overflow:auto;padding:22px;background:linear-gradient(145deg,#eef5ff,#f9fbff 55%,#f4f8ff);color:#21344d}
-#studypilotQrAccessLayer .qr-card{width:min(560px,100%);max-height:calc(100vh - 44px);overflow:auto;padding:28px;background:#fff;border:1px solid #d7e5f6;border-radius:24px;box-shadow:0 25px 80px rgba(46,83,130,.16)}
-#studypilotQrAccessLayer .qr-card.qr-wide{width:min(880px,100%)}
-#studypilotQrAccessLayer .qr-brand{font-size:22px;font-weight:900;letter-spacing:-.04em;color:#3578d4;margin-bottom:18px}
-#studypilotQrAccessLayer h1{font-size:29px;line-height:1.15;letter-spacing:-.04em;margin:0 0 10px;color:#21344d}
-#studypilotQrAccessLayer p{font-size:14px;line-height:1.65;color:#62738a;margin:8px 0 16px}
-#studypilotQrAccessLayer .qr-field{display:grid;gap:7px;margin:14px 0}
-#studypilotQrAccessLayer .qr-field label{font-size:13px;font-weight:800;color:#344962}
-#studypilotQrAccessLayer input,#studypilotQrAccessLayer select,#studypilotQrAccessLayer textarea{width:100%;min-height:46px;border:1px solid #cfdced;border-radius:11px;background:#fbfdff;padding:11px 12px;color:#243950}
-#studypilotQrAccessLayer textarea{min-height:112px;resize:vertical}
-#studypilotQrAccessLayer .qr-section-title{font-size:17px;color:#243950;margin:25px 0 10px}
-#studypilotQrAccessLayer .qr-review-list{display:grid;gap:10px;margin-top:12px}
-#studypilotQrAccessLayer .qr-review{padding:14px;border:1px solid #dfe9f5;border-radius:14px;background:#fbfdff}
-#studypilotQrAccessLayer .qr-review-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-#studypilotQrAccessLayer .qr-review strong{color:#263c56;font-size:14px}
-#studypilotQrAccessLayer .qr-review p{margin:10px 0 7px;white-space:pre-wrap;overflow-wrap:anywhere}
-#studypilotQrAccessLayer .qr-review small{font-size:11px;color:#78889c}
-#studypilotQrAccessLayer .qr-stars{color:#d79420;letter-spacing:2px}
-#studypilotQrAccessLayer .qr-muted-review{color:#8792a1;font-style:italic}
-#studypilotQrAccessLayer button{border:0;border-radius:11px;padding:11px 15px;background:#3578d4;color:#fff;font-weight:800;cursor:pointer}
-#studypilotQrAccessLayer button:disabled{opacity:.55;cursor:wait}
-#studypilotQrAccessLayer button.qr-secondary{background:#edf4fc;color:#28598f;border:1px solid #d6e5f7}
-#studypilotQrAccessLayer .qr-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-#studypilotQrAccessLayer .qr-note{font-size:12px;color:#7a899c;margin-top:18px}
-#studypilotQrAccessLayer .qr-alert{padding:11px 13px;border-radius:11px;background:#fff8e9;border:1px solid #f2dfb6;color:#77551e;font-size:13px;line-height:1.5;margin:12px 0}
-#studypilotQrAccessLayer .qr-success{background:#effaf5;border-color:#ccebdd;color:#286349}
-#studypilotQrAccessLayer .qr-request-list{display:grid;gap:10px;margin-top:16px}
-#studypilotQrAccessLayer .qr-request{padding:14px;border:1px solid #dfe9f5;border-radius:14px;background:#fbfdff;display:flex;justify-content:space-between;gap:14px;align-items:center}
-#studypilotQrAccessLayer .qr-request strong{display:block;color:#263c56;font-size:14px}
-#studypilotQrAccessLayer .qr-request small{display:block;color:#78889c;font-size:12px;margin-top:4px}
-#studypilotQrAccessLayer .qr-request-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-#studypilotQrAccessLayer .qr-request-actions button{font-size:12px;padding:8px 10px}
-#studypilotQrAccessLayer .qr-request-actions button.qr-danger{background:#fff0f1;border:1px solid #f1d1d5;color:#9a3b49}
-#studypilotQrAccessLayer .qr-status{display:inline-block;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#edf4fc;color:#3d648f;text-transform:capitalize}
-#studypilotQrAccessLayer .qr-status.approved{background:#eaf8f0;color:#28734f}
-#studypilotQrAccessLayer .qr-status.pending{background:#fff5df;color:#916516}
-#studypilotQrAccessLayer .qr-status.rejected,#studypilotQrAccessLayer .qr-status.revoked{background:#fff0f1;color:#9a3b49}
-@media(max-width:620px){#studypilotQrAccessLayer{padding:12px}#studypilotQrAccessLayer .qr-card{padding:22px 18px;max-height:calc(100vh - 24px)}#studypilotQrAccessLayer .qr-request{display:block}#studypilotQrAccessLayer .qr-request-actions{justify-content:flex-start;margin-top:12px}#studypilotQrAccessLayer h1{font-size:25px}}
-
-
 /* StudyPilot phone-first responsive polish */
 @media (max-width: 680px) {
   html, body { width:100%; min-width:0; overflow-x:hidden; }
@@ -1104,24 +1060,6 @@ input:focus,textarea:focus,select:focus{
   .modal-actions button { flex:1 1 100% !important; min-height:44px !important; }
   button, .btn, .nav button, input, select, textarea { touch-action:manipulation; }
   button, .btn { min-height:42px; }
-  #studypilotQrAccessLayer {
-    align-items:flex-start !important;
-    justify-content:center !important;
-    padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)) !important;
-  }
-  #studypilotQrAccessLayer .qr-card {
-    width:100% !important;
-    max-width:560px !important;
-    max-height:calc(100dvh - 24px) !important;
-    padding:20px 16px !important;
-    border-radius:20px !important;
-  }
-  #studypilotQrAccessLayer .qr-card.qr-wide { width:100% !important; }
-  #studypilotQrAccessLayer .qr-request { display:block !important; }
-  #studypilotQrAccessLayer .qr-request-actions { justify-content:flex-start !important; margin-top:10px !important; }
-  #studypilotQrAccessLayer .qr-review-top { align-items:flex-start !important; }
-  #studypilotQrAccessLayer .qr-actions button,
-  #studypilotQrAccessLayer .qr-request-actions button { min-height:42px !important; }
 }
 @media (max-width:380px) {
   .stats { grid-template-columns:minmax(0,1fr) !important; }
@@ -1225,7 +1163,7 @@ input:focus,textarea:focus,select:focus{
 }
 .card:hover{transform:translateY(-2px);box-shadow:0 20px 48px rgba(53,89,137,.12)}
 .info-box:hover,.subject:hover{transform:translateY(-2px);border-color:#c9dcf4}
-.btn,.nav button,.nav .nav-visitor-link,.quick button,.sp-tutor-quick button{
+.btn,.nav button,.quick button,.sp-tutor-quick button{
   transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
 }
 .btn:hover,.quick button:hover,.sp-tutor-quick button:hover{
@@ -1407,80 +1345,7 @@ body.sp-dark-blue #sp-display-panel button.sp-theme-choice[aria-pressed=true]{ba
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="window.dispatchEvent(new Event('studypilot-math-ready'))"></script>
 </head>
 <body>
-<div id="studypilotQrAccessLayer" aria-live="polite"></div>
-<div class="access-gate" id="accessGate">
-  <div class="access-decoration" aria-hidden="true">
-    <span class="orb one"></span><span class="orb two"></span><span class="orb three"></span>
-    <span class="line one"></span><span class="line two"></span><span class="dot-grid"></span>
-    <span class="spark one">✦</span><span class="spark two">✦</span><span class="spark three">✦</span>
-  </div>
-
-  <section class="access-hero">
-    <div class="access-card">
-      <div class="access-brand">
-        <img src="/favicon.svg" alt="StudyPilot" />
-        <span><span class="study">Study</span><span class="pilot">Pilot</span></span>
-      </div>
-      <h1>A smarter place to study.</h1>
-      <p class="tagline">Learn, practise, revise, and keep track of your progress in one focused student workspace.</p>
-      <div class="access-actions">
-        <button class="btn primary" onclick="window.location.href='/login.html?mode=login'">Log in</button>
-        <button class="btn" onclick="window.location.href='/login.html?mode=signup'">Create account</button>
-      </div>
-      <p class="access-note">Log in and confirm your email to enter the StudyPilot workspace.</p>
-      <div class="scroll-hint">Scroll down to learn more ↓</div>
-    </div>
-  </section>
-
-  <section class="access-info">
-    <div class="info-section">
-      <h2>About Us</h2>
-      <p>StudyPilot is a student-focused learning workspace created to make studying feel more organised, focused, and easier to continue every day.</p>
-      <p style="margin-top:14px">Instead of moving between different tools for questions, revision notes, flashcards, practice, and study progress, StudyPilot brings these learning activities together in one place. The idea is simple: give students a clear starting point, useful study tools, and a workspace they can return to whenever they need to learn or practise.</p>
-      <p style="margin-top:14px">StudyPilot is designed for students who want to understand concepts, test what they remember, practise questions, and keep track of their learning over time. It supports different school classes and subjects so students can work with a study path that matches what they are learning.</p>
-      <p style="margin-top:14px">Our approach is centred on active learning. Reading is useful, but learning becomes stronger when students also try questions, explain ideas, recall important information, review difficult topics, and check their understanding. That is why StudyPilot combines revision, practice, flashcards, progress tracking, and an AI Tutor in the same workspace.</p>
-      <p style="margin-top:14px">We also want the experience to stay simple. Students should be able to open StudyPilot, understand where to go next, and start studying without a complicated setup. The goal is not to overwhelm students with features, but to make useful learning tools easy to reach.</p>
-      <p style="margin-top:14px">StudyPilot is being developed as a growing student learning platform. As it develops, the focus remains on making the study experience clearer, more useful, and more supportive for students.</p>
-    </div>
-
-    <div class="info-section">
-      <h2>What are the features in StudyPilot?</h2>
-      <p>StudyPilot is built around the tools students use most often, without making the starting page feel crowded.</p>
-      <div class="info-grid">
-        <article class="info-box">
-          <div class="info-icon">✦</div>
-          <h3>AI Tutor</h3>
-          <p>Ask study questions and get explanations through the StudyPilot learning assistant.</p>
-        </article>
-        <article class="info-box">
-          <div class="info-icon">↻</div>
-          <h3>Revision</h3>
-          <p>Open chapters, review key ideas, and work through focused revision material.</p>
-        </article>
-        <article class="info-box">
-          <div class="info-icon">✓</div>
-          <h3>Practice Arena</h3>
-          <p>Practise subject-specific questions and check your answers as you learn.</p>
-        </article>
-        <article class="info-box">
-          <div class="info-icon">▣</div>
-          <h3>Flashcards</h3>
-          <p>Use active recall to test memory and revisit concepts that need more attention.</p>
-        </article>
-        <article class="info-box">
-          <div class="info-icon">◈</div>
-          <h3>Progress & Analytics</h3>
-          <p>See study activity, accuracy, streaks, and learning progress in one place.</p>
-        </article>
-        <article class="info-box">
-          <div class="info-icon">📰</div>
-          <h3>Student Updates</h3>
-          <p>Keep an eye on educational updates and notices through the StudyPilot news area.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-</div><div class="app" id="appShell">
+<div class="app" id="appShell">
 <aside class="sidebar">
   <div class="logo"><div class="logo-mark"><img src="/favicon.svg" alt="StudyPilot" /></div><span><span class="logo-word-study">Study</span><span class="logo-word-pilot">Pilot</span><span class="small">Made by Roushan</span></span></div>
   <nav class="nav">
@@ -1493,7 +1358,6 @@ body.sp-dark-blue #sp-display-panel button.sp-theme-choice[aria-pressed=true]{ba
     <button data-view="flashcards">▣ <span>Flashcards</span></button>
     <button data-view="progress">◈ <span>Progress</span></button>
     <button data-view="tools">✦ <span>Study Tools</span></button>
-    <a class="nav-visitor-link" href="/qr-visitor.html">▣ <span>Science Fair Visitor</span></a>
   </nav>
   <div class="side-bottom" id="sideBottom"></div>
   <div hidden aria-hidden="true">
@@ -1511,7 +1375,7 @@ body.sp-dark-blue #sp-display-panel button.sp-theme-choice[aria-pressed=true]{ba
     <div class="grid two">
       <div class="card" style="grid-column:1/-1">
         <div class="card-title"><h2>Start</h2><span>Personalized</span></div>
-        <div class="hero"><h2 id="continueTitle">Class 11 · Physics: Current Electricity</h2><p id="continueText">Start your first topic. Work through a question or ask your AI tutor for a simple explanation.</p><div class="hero-actions"><button class="btn primary" id="continueLearningBtn" onclick="continueLearning()">Start learning</button><button class="btn" onclick="showView('chat')">Ask tutor</button><a class="btn" href="/qr-visitor.html" style="text-decoration:none;display:inline-flex;align-items:center">Science Fair Visitor Access</a></div></div>
+        <div class="hero"><h2 id="continueTitle">Class 11 · Physics: Current Electricity</h2><p id="continueText">Start your first topic. Work through a question or ask your AI tutor for a simple explanation.</p><div class="hero-actions"><button class="btn primary" id="continueLearningBtn" onclick="continueLearning()">Start learning</button><button class="btn" onclick="showView('chat')">Ask tutor</button></div></div>
         <div style="margin-top:18px"><div class="subject-row"><b>Chapter progress</b><span class="small" id="chapterProgressText">0%</span></div><div class="progress"><i id="chapterProgress" style="width:0%"></i></div></div>
       </div>
     </div>
@@ -2760,310 +2624,6 @@ function appendMsg(text,user=false){
   wrap.scrollTop=wrap.scrollHeight
 }
 
-const STUDYPILOT_QR_API = 'https://mxnhfvhvwqxjfctgfejf.supabase.co/functions/v1/studypilot-qr-access';
-const STUDYPILOT_QR_KEY = 'sb_publishable_UdCozB9L-cEedEJgOq_t9w_Sl4aooYc';
-const STUDYPILOT_QR_TOKEN_KEY = 'studypilotFairAccessToken';
-let studypilotQrAdminPin = '';
-let studypilotQrAccessEnabled = true;
-let studypilotQrPollTimer = null;
-let studypilotQrHeartbeat = null;
-let studypilotQrAdminTimer = null;
-
-async function studypilotQrApi(action, extra){
-  const response = await fetch(STUDYPILOT_QR_API,{
-    method:'POST',
-    headers:{'Content-Type':'application/json','apikey':STUDYPILOT_QR_KEY},
-    body:JSON.stringify(Object.assign({action:action},extra||{}))
-  });
-  const data = await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||'Could not contact the approval service.');
-  return data;
-}
-function studypilotQrLayer(){return document.getElementById('studypilotQrAccessLayer')}
-function studypilotQrShow(html){
-  const layer=studypilotQrLayer();
-  if(!layer)return;
-  layer.innerHTML=html;
-  layer.style.display='flex';
-}
-function studypilotQrHide(){
-  const layer=studypilotQrLayer();
-  if(layer)layer.style.display='none';
-}
-function studypilotQrStopVisitorTimers(){
-  if(studypilotQrPollTimer){clearInterval(studypilotQrPollTimer);studypilotQrPollTimer=null}
-  if(studypilotQrHeartbeat){clearInterval(studypilotQrHeartbeat);studypilotQrHeartbeat=null}
-}
-function studypilotQrRequestScreen(message){
-  studypilotQrStopVisitorTimers();
-  studypilotQrShow(
-    '<section class="qr-card"><div class="qr-brand">StudyPilot</div><h1>Request access</h1>'+
-    '<p>This science-fair demo requires the project owner to approve visitors before the website opens.</p>'+
-    (message?'<div class="qr-alert">'+escapeHtml(message)+'</div>':'')+
-    '<form id="studypilotQrRequestForm">'+
-      '<div class="qr-field"><label for="studypilotQrVisitorName">Your full name</label><input id="studypilotQrVisitorName" maxlength="50" autocomplete="name" required placeholder="Enter your full name"></div>'+
-      '<div class="qr-field"><label for="studypilotQrVisitorRole">I am a</label><select id="studypilotQrVisitorRole" required><option value="" disabled selected>Select your role</option><option>Teacher</option><option>Judge</option><option>Student</option><option>Parent</option></select></div>'+
-      '<button id="studypilotQrRequestButton" type="submit">Send access request</button>'+
-    '</form>'+
-    '<div class="qr-note">Only your name and visitor type are requested. No email address or phone number is needed. Approval is remembered in this browser on this device.</div>'+
-  '</section>'
-  );
-  document.getElementById('studypilotQrRequestForm')?.addEventListener('submit',studypilotQrSubmitRequest);
-}
-async function studypilotQrSubmitRequest(event){
-  event.preventDefault();
-  const name=document.getElementById('studypilotQrVisitorName')?.value.trim()||'';
-  const role=document.getElementById('studypilotQrVisitorRole')?.value||'Visitor';
-  const button=document.getElementById('studypilotQrRequestButton');
-  if(button){button.disabled=true;button.textContent='Sending request…'}
-  try{
-    const result=await studypilotQrApi('request',{name:name,role:role});
-    if(result.access_enabled===false){studypilotQrClosedScreen();return}
-    localStorage.setItem(STUDYPILOT_QR_TOKEN_KEY,result.visitor_token);
-    studypilotQrPendingScreen();
-    studypilotQrStartPolling();
-  }catch(error){
-    studypilotQrRequestScreen(error.message||'Your request could not be sent. Please try again.');
-  }
-}
-function studypilotQrPendingScreen(){
-  studypilotQrShow(
-    '<section class="qr-card"><div class="qr-brand">StudyPilot</div><h1>Request sent</h1>'+
-    '<div class="qr-alert">Your request is pending. The owner must approve it before you can enter StudyPilot.</div>'+
-    '<p>This page checks for approval automatically. Please keep it open or reopen the same link on this device.</p>'+
-    '<div class="qr-note">Access will be available only in this browser. If you use a different phone or browser, you will need to request access again.</div>'+
-    '<div class="qr-actions"><button class="qr-secondary" type="button" onclick="studypilotQrCancelRequest()">Cancel request</button></div></section>'
-  );
-}
-function studypilotQrReviewScreen(message){
-  studypilotQrStopVisitorTimers();
-  studypilotQrShow(
-    '<section class="qr-card"><div class="qr-brand">StudyPilot</div><h1>Your demo access has ended</h1>'+
-    '<p>The project owner has revoked access for this browser. Before you leave, please rate your StudyPilot experience.</p>'+
-    (message?'<div class="qr-alert">'+escapeHtml(message)+'</div>':'')+
-    '<form id="studypilotQrReviewForm">'+
-      '<div class="qr-field"><label for="studypilotQrReviewRating">How was your experience?</label>'+
-      '<select id="studypilotQrReviewRating" required><option value="">Choose a rating</option><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Could be better</option><option value="1">★☆☆☆☆ — Needs improvement</option></select></div>'+
-      '<div class="qr-field"><label for="studypilotQrReviewText">Your feedback (optional)</label><textarea id="studypilotQrReviewText" maxlength="500" placeholder="What did you like? What could be improved?"></textarea></div>'+
-      '<div id="studypilotQrReviewMessage" class="qr-alert" style="display:none" role="status"></div>'+
-      '<button id="studypilotQrReviewButton" type="submit">Send review</button>'+
-    '</form>'+
-    '<div class="qr-note">One review per visitor request. Please do not include private information.</div></section>'
-  );
-  document.getElementById('studypilotQrReviewForm')?.addEventListener('submit',studypilotQrSubmitReview);
-}
-async function studypilotQrSubmitReview(event){
-  event.preventDefault();
-  const token=localStorage.getItem(STUDYPILOT_QR_TOKEN_KEY)||'';
-  const rating=Number(document.getElementById('studypilotQrReviewRating')?.value||0);
-  const reviewText=document.getElementById('studypilotQrReviewText')?.value||'';
-  const button=document.getElementById('studypilotQrReviewButton');
-  const message=document.getElementById('studypilotQrReviewMessage');
-  if(button){button.disabled=true;button.textContent='Sending review…'}
-  if(message){message.style.display='none';message.textContent=''}
-  try{
-    const result=await studypilotQrApi('review-submit',{visitor_token:token,rating:rating,review_text:reviewText});
-    if(result.ok){studypilotQrReviewThanksScreen();return}
-    throw new Error('Your review could not be saved. Please try again.');
-  }catch(error){
-    if(message){message.textContent=error.message||'Your review could not be sent. Please try again.';message.style.display='block'}
-    if(button){button.disabled=false;button.textContent='Send review'}
-  }
-}
-function studypilotQrReviewThanksScreen(){
-  studypilotQrStopVisitorTimers();
-  studypilotQrShow(
-    '<section class="qr-card"><div class="qr-brand">StudyPilot</div><h1>Thank you for your review!</h1>'+
-    '<div class="qr-alert qr-success">Your feedback has been sent to the StudyPilot project owner.</div>'+
-    '<p>Thanks for taking part in the science-fair demo and helping improve StudyPilot.</p>'+
-    '<div class="qr-note">This review has been submitted once for this visitor request.</div></section>'
-  );
-}
-
-function studypilotQrClosedScreen(){
-  studypilotQrStopVisitorTimers();
-  studypilotQrShow(
-    '<section class="qr-card"><div class="qr-brand">StudyPilot</div><h1>Access is closed</h1>'+
-    '<p>The project owner has temporarily closed visitor access. Approved visitors cannot enter while access is closed.</p>'+
-    '<div class="qr-note">Please ask the project owner at the science-fair desk.</div></section>'
-  );
-}
-function studypilotQrOfflineScreen(){
-  studypilotQrShow(
-    '<section class="qr-card"><div class="qr-brand">StudyPilot</div><h1>Approval service unavailable</h1>'+
-    '<p>StudyPilot could not check access right now. No new approval has been granted.</p>'+
-    '<div class="qr-actions"><button type="button" onclick="initStudyPilotQrApproval()">Try again</button></div></section>'
-  );
-}
-function studypilotQrCancelRequest(){
-  try{localStorage.removeItem(STUDYPILOT_QR_TOKEN_KEY)}catch(e){}
-  studypilotQrRequestScreen('Your previous request was cleared. You may send a new request.');
-}
-function studypilotQrStartPolling(){
-  studypilotQrStopVisitorTimers();
-  studypilotQrPollTimer=setInterval(async()=>{
-    try{
-      const token=localStorage.getItem(STUDYPILOT_QR_TOKEN_KEY);
-      if(!token){studypilotQrRequestScreen();return}
-      const result=await studypilotQrApi('status',{visitor_token:token});
-      studypilotQrHandleStatus(result);
-    }catch(error){console.warn('StudyPilot approval check failed:',error)}
-  },6000);
-}
-function studypilotQrStartHeartbeat(){
-  studypilotQrStopVisitorTimers();
-  studypilotQrHeartbeat=setInterval(async()=>{
-    try{
-      const token=localStorage.getItem(STUDYPILOT_QR_TOKEN_KEY);
-      if(!token){studypilotQrRequestScreen();return}
-      const result=await studypilotQrApi('status',{visitor_token:token});
-      studypilotQrHandleStatus(result);
-    }catch(error){console.warn('StudyPilot access refresh failed:',error)}
-  },20000);
-}
-function studypilotQrHandleStatus(result){
-  if(result.status==='revoked'){
-    studypilotQrStopVisitorTimers();
-    if(result.review_submitted){studypilotQrReviewThanksScreen()}
-    else{studypilotQrReviewScreen()}
-    return;
-  }
-  if(result.access_enabled===false){studypilotQrClosedScreen();return}
-  if(result.status==='approved'){
-    studypilotQrHide();
-    studypilotQrStartHeartbeat();
-    return;
-  }
-  if(result.status==='pending'){
-    if(studypilotQrHeartbeat){clearInterval(studypilotQrHeartbeat);studypilotQrHeartbeat=null}
-    if(!studypilotQrPollTimer)studypilotQrPendingScreen();
-    studypilotQrStartPolling();
-    return;
-  }
-  try{localStorage.removeItem(STUDYPILOT_QR_TOKEN_KEY)}catch(e){}
-  const message=result.status==='rejected'?'The owner did not approve the previous request.':
-    'This access request could not be found. Please request access again.';
-  studypilotQrRequestScreen(message);
-}
-async function initStudyPilotQrApproval(){
-  const mode=new URLSearchParams(window.location.search).get('fair');
-  if(mode==='admin'){studypilotQrAdminLoginScreen();return}
-  try{
-    if(sessionStorage.getItem('studypilotQrOwnerPreview')==='1'){
-      sessionStorage.removeItem('studypilotQrOwnerPreview');
-      studypilotQrHide();
-      return;
-    }
-  }catch(e){}
-  studypilotQrShow('<section class="qr-card"><div class="qr-brand">StudyPilot</div><h1>Checking access…</h1><p>Connecting to the approval service.</p></section>');
-  try{
-    const settings=await studypilotQrApi('settings');
-    if(settings.access_enabled===false){studypilotQrClosedScreen();return}
-    const token=localStorage.getItem(STUDYPILOT_QR_TOKEN_KEY);
-    if(!token){studypilotQrRequestScreen();return}
-    const result=await studypilotQrApi('status',{visitor_token:token});
-    studypilotQrHandleStatus(result);
-  }catch(error){
-    console.error('StudyPilot approval service:',error);
-    studypilotQrOfflineScreen();
-  }
-}
-function studypilotQrAdminLoginScreen(message){
-  if(studypilotQrAdminTimer){clearInterval(studypilotQrAdminTimer);studypilotQrAdminTimer=null}
-  studypilotQrAdminPin='';
-  studypilotQrShow(
-    '<section class="qr-card"><div class="qr-brand">StudyPilot · Owner</div><h1>Access manager</h1>'+
-    '<p>Enter your private owner code to review visitor requests and manage access.</p>'+
-    (message?'<div class="qr-alert">'+escapeHtml(message)+'</div>':'')+
-    '<form id="studypilotQrAdminForm"><div class="qr-field"><label for="studypilotQrAdminPin">Owner code</label><input id="studypilotQrAdminPin" type="password" autocomplete="current-password" required placeholder="Enter your private code"></div>'+
-    '<button id="studypilotQrAdminUnlock" type="submit">Open access manager</button></form>'+
-    '<div class="qr-note">Do not share this owner code with visitors.</div></section>'
-  );
-  document.getElementById('studypilotQrAdminForm')?.addEventListener('submit',studypilotQrAdminLogin);
-}
-async function studypilotQrAdminLogin(event){
-  event.preventDefault();
-  const pin=document.getElementById('studypilotQrAdminPin')?.value||'';
-  const button=document.getElementById('studypilotQrAdminUnlock');
-  if(button){button.disabled=true;button.textContent='Checking…'}
-  try{
-    studypilotQrAdminPin=pin;
-    await studypilotQrLoadAdminRequests(false);
-    if(!studypilotQrAdminPin)throw new Error('The owner code is incorrect.');
-    if(studypilotQrAdminTimer)clearInterval(studypilotQrAdminTimer);
-    studypilotQrAdminTimer=setInterval(()=>studypilotQrLoadAdminRequests(true),12000);
-  }catch(error){
-    studypilotQrAdminLoginScreen(error.message||'Could not open the access manager.');
-  }
-}
-async function studypilotQrLoadAdminRequests(silent){
-  const data=await studypilotQrApi('admin-list',{admin_pin:studypilotQrAdminPin});
-  studypilotQrAccessEnabled=data.access_enabled===true;
-  studypilotQrRenderAdmin(data.requests||[],data.reviews||[]);
-}
-function studypilotQrRenderAdmin(requests,reviews){
-  reviews=reviews||[];
-  const pending=requests.filter(r=>r.status==='pending').length;
-  const approved=requests.filter(r=>r.status==='approved').length;
-  const closed=!studypilotQrAccessEnabled;
-  const cards=requests.length?requests.map(r=>{
-    const when=new Date(r.created_at).toLocaleString('en-IN');
-    let actions='';
-    if(r.status==='pending'){
-      actions='<button type="button" onclick="studypilotQrAdminUpdate(\''+escapeHtml(r.id)+'\',\'approved\')">Approve</button>'+
-        '<button class="qr-danger" type="button" onclick="studypilotQrAdminUpdate(\''+escapeHtml(r.id)+'\',\'rejected\')">Reject</button>';
-    }else if(r.status==='approved'){
-      actions='<button class="qr-danger" type="button" onclick="studypilotQrAdminUpdate(\''+escapeHtml(r.id)+'\',\'revoked\')">Revoke access</button>';
-    }else{
-      actions='<button class="qr-secondary" type="button" onclick="studypilotQrAdminUpdate(\''+escapeHtml(r.id)+'\',\'approved\')">Approve again</button>';
-    }
-    return '<article class="qr-request"><div><strong>'+escapeHtml(r.visitor_name)+' <span class="qr-status '+escapeHtml(r.status)+'">'+escapeHtml(r.status)+'</span></strong>'+
-      '<small>'+escapeHtml(r.visitor_role)+' · Requested '+escapeHtml(when)+'</small></div><div class="qr-request-actions">'+actions+'</div></article>';
-  }).join(''):'<div class="qr-alert">No visitor requests yet.</div>';
-  const average=reviews.length?(reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length).toFixed(1):'—';
-  const reviewCards=reviews.length?reviews.map(r=>{
-    const when=new Date(r.created_at).toLocaleString('en-IN');
-    const comment=r.review_text?'<p>'+escapeHtml(r.review_text)+'</p>':'<p class="qr-muted-review">No written comment.</p>';
-    return '<article class="qr-review"><div class="qr-review-top"><strong>'+escapeHtml(r.visitor_name)+' <span class="qr-status">'+escapeHtml(r.visitor_role)+'</span></strong>'+
-      '<span class="qr-stars">'+('★'.repeat(Number(r.rating||0)))+('☆'.repeat(5-Number(r.rating||0)))+'</span></div>'+
-      comment+'<small>'+escapeHtml(when)+'</small></article>';
-  }).join(''):'<div class="qr-alert">No reviews yet. Reviews appear here after you revoke a visitor’s access.</div>';
-  studypilotQrShow(
-    '<section class="qr-card qr-wide"><div class="qr-brand">StudyPilot · Owner</div><h1>Visitor access manager</h1>'+
-    '<p>Approve people before they enter the demo. You can revoke an approved browser at any time.</p>'+
-    '<div class="qr-alert '+(closed?'':'qr-success')+'">'+(closed?'Visitor access is closed. No one can enter.':'Visitor approval is active. New visitors can request access.')+'</div>'+
-    '<div class="qr-actions"><button type="button" onclick="studypilotQrAdminToggle()">'+(closed?'Reopen visitor access':'Close access for everyone')+'</button>'+
-    '<button class="qr-secondary" type="button" onclick="studypilotQrLoadAdminRequests(false)">Refresh requests</button>'+
-    '<button class="qr-secondary" type="button" onclick="studypilotQrOwnerPreview()">Preview StudyPilot</button>'+
-    '<button class="qr-secondary" type="button" onclick="studypilotQrAdminLogout()">Lock manager</button></div>'+
-    '<div class="qr-note">Pending: '+pending+' · Approved: '+approved+' · Reviews: '+reviews.length+' · Average rating: '+average+'/5. Showing latest '+requests.length+' requests.</div>'+
-    '<h2 class="qr-section-title">Visitor requests</h2><div class="qr-request-list">'+cards+'</div>'+
-    '<h2 class="qr-section-title">Visitor reviews</h2><div class="qr-review-list">'+reviewCards+'</div>'+
-    '<div class="qr-note">A revoked visitor sees a one-time review form on the same browser. Your owner preview stays separate from the visitor review flow.</div></section>'
-  );
-}
-async function studypilotQrAdminUpdate(id,status){
-  try{
-    await studypilotQrApi('admin-update',{admin_pin:studypilotQrAdminPin,id:id,status:status});
-    await studypilotQrLoadAdminRequests(false);
-  }catch(error){alert(error.message||'Could not update visitor access.')}
-}
-async function studypilotQrAdminToggle(){
-  try{
-    const next=!studypilotQrAccessEnabled;
-    await studypilotQrApi('admin-toggle',{admin_pin:studypilotQrAdminPin,enabled:next});
-    await studypilotQrLoadAdminRequests(false);
-  }catch(error){alert(error.message||'Could not change visitor access.')}
-}
-function studypilotQrAdminLogout(){
-  if(studypilotQrAdminTimer){clearInterval(studypilotQrAdminTimer);studypilotQrAdminTimer=null}
-  studypilotQrAdminLoginScreen();
-}
-function studypilotQrOwnerPreview(){
-  try{sessionStorage.setItem('studypilotQrOwnerPreview','1')}catch(e){}
-  window.location.href='/';
-}
-
 const accountState={authenticated:false,plan:'free',credits:20,email:''};
 
 function setAccessState(){
@@ -3234,7 +2794,11 @@ function renderAccount(){
     status.textContent='Not signed in';
     avatar.textContent='S';
     if(logoutBtn)logoutBtn.style.display='none';
-    if(accountAction)accountAction.style.display='none';
+    if(accountAction){
+      accountAction.style.display='block';
+      accountAction.textContent='Log in';
+      accountAction.onclick=openAuth;
+    }
   }
 }
 
@@ -3362,8 +2926,7 @@ async function logout(){
   accountState.credits=20;
   accountState.email='';
   renderAccount();
-  // In public science-fair mode, signing out returns to the public dashboard.
-  setAccessState(false);
+  setAccessState();
 }
 
 function setAIStatus(){const el=document.getElementById('aiStatus');if(el)el.textContent='AI Tutor · Secure server'}
@@ -3582,21 +3145,8 @@ startFlashcardRound();
 renderStudyTools();
 paintFocusTimer();
 applyClassProfile();
-setAccessState(true);
-// Open the private science-fair admin screen immediately; it must not wait
-// for an unrelated authentication callback to finish.
-const studyPilotFairMode=new URLSearchParams(window.location.search).get('fair');
-if(studyPilotFairMode==='admin')initStudyPilotQrApproval();
-
-handleAuthCallback().finally(()=>{
-  // Keep the science-fair dashboard in guest mode; do not display an old
-  // browser account on a shared device. Auth handlers remain available for later.
-  accountState.authenticated=false;
-  accountState.email='';
-  renderAccount();
-}).finally(()=>{
-  if(studyPilotFairMode!=='admin')initStudyPilotQrApproval();
-});
+setAccessState();
+handleAuthCallback().finally(()=>loadAccount());
 </script>
 
 <script>
