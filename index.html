@@ -2010,6 +2010,17 @@ function setStudentClass(value){
   localStorage.setItem('studypilotClass',studentClass);
   localStorage.setItem('studypilotSubject',selectedSubject);
   applyClassProfile();
+  if(accountState.authenticated){
+    accountState.classLevel=Number(studentClass);
+    fetch('/api/profile',{
+      method:'PATCH',credentials:'include',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({class_level:studentClass})
+    }).then(async r=>{
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)toast(d.message||'Could not save your class to your account.');
+    }).catch(()=>toast('Could not save your class to your account.'));
+  }
 if(document.getElementById('news')?.classList.contains('active'))loadNews(true);
 if(!studentClass)openClassChooser();
 }
@@ -2830,8 +2841,12 @@ async function loadAccount(){
       accountState.classLevel=Number(d.class_level)||null;
       accountState.board=d.board||'CBSE';
       if(accountState.classLevel){
+        studentClass=String(accountState.classLevel);
+        selectedSubject=currentProfile().subjects[0].name;
+        try{localStorage.setItem('studypilotClass',studentClass);localStorage.setItem('studypilotSubject',selectedSubject)}catch(e){}
         const classSelect=document.getElementById('classSelector');
-        if(classSelect)classSelect.value=String(accountState.classLevel);
+        if(classSelect)classSelect.value=studentClass;
+        applyClassProfile();
       }
     }else{
       accountState.authenticated=false;accountState.id='';accountState.plan='free';accountState.credits=20;
