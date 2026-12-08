@@ -51,6 +51,38 @@ export default async function handler(req, res) {
       return res.status(403).json({ authenticated: false, message: 'This sign-in request was not accepted.' });
     }
 
+    const recoveryCode = typeof req.body?.code === 'string' ? req.body.code : '';
+    if (recoveryCode) {
+      const rawCookie = req.headers.cookie || '';
+      const verifierPart = rawCookie.split(';').map(x => x.trim()).find(x => x.startsWith('studypilot_pkce_verifier='));
+      let verifier = null;
+      try { verifier = verifierPart ? decodeURIComponent(verifierPart.slice('studypilot_pkce_verifier='.length)) : null; } catch {}
+      if (!verifier) return res.status(401).json({ authenticated: false, message: 'This password-reset link could not be activated. Request a fresh reset email and open it on the same browser.' });
+      try {
+        const storage = {
+          getItem: async key => key.endsWith('-code-verifier') ? verifier : null,
+          setItem: async () => {},
+          removeItem: async () => {}
+        };
+        const pkceClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false, flowType: 'pkce', storage }
+        });
+        const { data, error } = await pkceClient.auth.exchangeCodeForSession(recoveryCode);
+        if (error || !data?.session) return res.status(401).json({ authenticated: false, message: error?.message || 'This password-reset link is invalid or expired. Request a fresh one.' });
+        const verified = await pkceClient.auth.getUser(data.session.access_token);
+        if (verified.error || !verified.data?.user) return res.status(401).json({ authenticated: false, message: 'The password-reset session could not be verified. Request a fresh link.' });
+        setSessionCookies(res, data.session);
+        res.setHeader('Set-Cookie', [
+          `studypilot_access_token=${encodeURIComponent(data.session.access_token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`,
+          `studypilot_refresh_token=${encodeURIComponent(data.session.refresh_token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`,
+          'studypilot_pkce_verifier=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0'
+        ]);
+        return res.status(200).json({ authenticated: true, recovery: true, email: verified.data.user.email || null });
+      } catch {
+        return res.status(503).json({ authenticated: false, message: 'The password-reset service is temporarily unavailable. Request a fresh link and try again.' });
+      }
+    }
+
     const accessToken = typeof req.body?.access_token === 'string' ? req.body.access_token : '';
     const refreshToken = typeof req.body?.refresh_token === 'string' ? req.body.refresh_token : '';
     if (!accessToken || !refreshToken || accessToken.length > 8192 || refreshToken.length > 8192) {
