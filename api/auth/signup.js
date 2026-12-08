@@ -50,7 +50,7 @@ export default async function handler(req, res) {
     const classLevel = String(req.body?.class_level || '');
     const board = String(req.body?.board || 'CBSE');
 
-    if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json(res, 400, { message: 'Enter a valid email address.' });
     }
     if (fullName.length < 2 || fullName.length > 80) {
