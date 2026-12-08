@@ -2912,7 +2912,7 @@ async function signUp(){
       await loadAccount();
       if(accountState.authenticated){toast('Your StudyPilot account is ready ✓');return;}
     }
-    const resend=document.getElementById('resendConfirmationBtn');if(resend)resend.style.display=d.needsConfirmation?'block':'none';msg.textContent=d.message||'Check your email to confirm your account, then log in.';
+    if(resend)resend.style.display=d.needsConfirmation?'block':'none';msg.textContent=d.message||'Check your email to confirm your account, then log in.';
   }catch(e){msg.textContent='Account service is temporarily unavailable.';}
 }
 
