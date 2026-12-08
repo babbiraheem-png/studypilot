@@ -2704,7 +2704,7 @@ function closeAuth(){
   if(!accountState.authenticated)return;
   document.getElementById('authModal').classList.remove('open');
 }
-async function submitAuth(){const btn=document.getElementById('authSubmitBtn');const msg=document.getElementById('authMessage');if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true')}try{if(authMode==='signup'){if(typeof signUp!=='function')throw new Error('Registration handler did not load. Refresh the page.');await signUp()}else{if(typeof signIn!=='function')throw new Error('Login handler did not load. Refresh the page.');await signIn()}}catch(e){console.error('StudyPilot account form error:',e);if(msg)msg.textContent='The form encountered an unexpected error. Please refresh and try again. If it continues, contact StudyPilot support.'}finally{if(btn){btn.disabled=false;btn.removeAttribute('aria-busy')}}}
+async function submitAuth(){const btn=document.getElementById('authSubmitBtn');const msg=document.getElementById('authMessage');try{if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true')}if(authMode==='signup'){if(typeof signUp!=='function')throw new Error('Registration handler did not load.');await signUp()}else{if(typeof signIn!=='function')throw new Error('Login handler did not load.');await signIn()}}catch(e){console.error('StudyPilot account form error:',e);const detail=String(e?.message||e||'Unknown form error').slice(0,180);if(msg)msg.textContent='StudyPilot form error: '+detail+' Please report this message (never send your password).'}finally{if(btn){btn.disabled=false;btn.removeAttribute('aria-busy')}}}
 window.setAuthMode=setAuthMode;window.submitAuth=submitAuth;window.resendConfirmation=resendConfirmation;
 
 async function resendConfirmation(){
