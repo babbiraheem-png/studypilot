@@ -2801,13 +2801,34 @@ async function handleAuthCallback(){
   const params=hashParams.has('type')||hashParams.has('access_token')?hashParams:queryParams;
   const accessToken=params.get('access_token');
   const refreshToken=params.get('refresh_token');
-  const recovery=params.get('type')==='recovery';
   const code=params.get('code');
+  const recovery=params.get('type')==='recovery'||Boolean(code);
 
-  // Show recovery UI as soon as the recovery link is recognized.
-  // The server session bootstrap happens before the user can submit a password.
+  // Supabase PKCE recovery links return ?code=. Exchange it server-side using
+  // the short-lived verifier cookie created when the reset email was requested.
   window.studyPilotRecoveryFlow=Boolean(recovery);
   if(recovery)setTimeout(openResetPassword,80);
+
+  if(code){
+    try{
+      const exchanged=await fetch('/api/account',{
+        method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
+        body:JSON.stringify({code})
+      });
+      const result=await exchanged.json().catch(()=>({}));
+      if(!exchanged.ok){
+        const msg=document.getElementById('resetMessage');
+        if(msg)msg.textContent=result.message||'This reset link could not be activated. Request a fresh one.';
+        return false;
+      }
+      history.replaceState({},document.title,window.location.pathname);
+      return true;
+    }catch(e){
+      const msg=document.getElementById('resetMessage');
+      if(msg)msg.textContent='The reset link could not be activated. Please request a fresh one.';
+      return false;
+    }
+  }
 
   if(!accessToken||!refreshToken)return Boolean(recovery);
   try{
