@@ -2012,7 +2012,7 @@ function setStudentClass(value){
   applyClassProfile();
   if(accountState.authenticated){
     accountState.classLevel=Number(studentClass);
-    fetch('/api/profile',{
+    fetch('/api/account',{
       method:'PATCH',credentials:'include',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({class_level:studentClass})
