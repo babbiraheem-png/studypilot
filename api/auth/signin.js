@@ -69,7 +69,7 @@ export default async function handler(req, res) {
         auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
         global: { headers: { Authorization: `Bearer ${data.session.access_token}` } }
       });
-      const result = await db.from('profiles').select('plan, credits').eq('id', data.user.id).maybeSingle();
+      const result = await db.from('profiles').select('plan, credits, full_name, class_level, board').eq('id', data.user.id).maybeSingle();
       if (!result.error) profile = result.data;
     } catch {
       // Authentication remains valid even if optional profile data is unavailable.
@@ -78,7 +78,11 @@ export default async function handler(req, res) {
     setSessionCookies(res, data.session);
     return json(res, 200, {
       authenticated: true,
+      id: data.user.id,
       email: data.user.email,
+      full_name: profile?.full_name || data.user.user_metadata?.full_name || null,
+      class_level: (profile?.class_level ?? Number(data.user.user_metadata?.class_level)) || null,
+      board: profile?.board || data.user.user_metadata?.board || 'CBSE',
       plan: profile?.plan || 'free',
       credits: Number(profile?.credits ?? 20)
     });
