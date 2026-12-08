@@ -1348,6 +1348,30 @@ body.sp-dark-blue #sp-display-panel button.sp-theme-choice[aria-pressed=true]{ba
 }
 
 </style>
+<style id="studypilot-auth-refresh">
+#authModal{padding:24px!important;overflow-y:auto;background:radial-gradient(ellipse at 14% 12%,rgba(77,153,239,.22),transparent 34%),radial-gradient(ellipse at 88% 84%,rgba(117,196,255,.22),transparent 36%),linear-gradient(135deg,#f9fcff 0%,#eaf4ff 52%,#f7fbff 100%)!important;backdrop-filter:none!important}
+#authModal .modal-box{width:min(510px,100%);padding:38px 42px 34px;border:1px solid rgba(169,202,239,.75);border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 30px 90px rgba(44,91,151,.17);text-align:left}
+.sp-auth-brand{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 18px;color:#1e3554;font-family:ui-rounded,"Avenir Next Rounded","Nunito",system-ui,sans-serif;font-size:clamp(38px,7vw,52px);font-weight:950;letter-spacing:-.065em;line-height:1.05;white-space:nowrap}
+.sp-auth-brand svg{width:58px;height:58px;flex:0 0 58px;filter:drop-shadow(0 8px 15px rgba(53,120,212,.18))}
+#authModal #authTitle{text-align:center;margin:0;color:#203b5d;font-size:24px;letter-spacing:-.035em}
+#authModal #authWelcomeText{text-align:center;color:#71839a;margin:8px 0 0;line-height:1.55}
+#authModal .auth-tabs{margin:24px 0 18px;padding:5px;background:#f0f6ff;border:1px solid #e0edfc;border-radius:14px;gap:5px}
+#authModal .auth-tabs button{border:0;border-radius:10px;background:transparent;padding:12px;color:#60748d;font-size:14px}
+#authModal .auth-tabs button.active{background:#fff;color:#2368b5;box-shadow:0 3px 12px rgba(47,102,165,.12)}
+#authModal .auth-fields{gap:13px}
+#authModal .auth-fields label{color:#405875;font-size:12px}
+#authModal .auth-fields input,#authModal .auth-fields select{background:#fbfdff;border:1px solid #d7e5f5;border-radius:12px;padding:13px 14px;color:#203650;min-height:46px}
+#authModal .auth-fields input:focus,#authModal .auth-fields select:focus{outline:3px solid rgba(72,145,224,.16);border-color:#6ca9e8}
+#authModal .auth-helper{color:#7c8da2;text-align:center;font-size:12px}
+#authModal .modal-actions{margin-top:20px}
+#authModal #authSubmitBtn{width:100%;justify-content:center;border:0;border-radius:13px;padding:14px 18px;background:linear-gradient(100deg,#286fc5,#55a5ed);color:#fff;font-weight:850;font-size:15px;box-shadow:0 9px 20px rgba(53,120,212,.22)}
+#authModal #authSubmitBtn:disabled{opacity:.65;cursor:wait}
+#authModal #authMessage{color:#526b87;line-height:1.5;text-align:center}
+#authModal #resendConfirmationBtn{background:#eef6ff;color:#2868ad;border:1px solid #d3e6fb}
+#authModal .modal-box>div.small button{background:transparent;color:#3977b7;border:0}
+@media(max-width:560px){#authModal{padding:14px!important}#authModal .modal-box{padding:27px 20px 24px;border-radius:22px}.sp-auth-brand{font-size:39px;gap:10px}.sp-auth-brand svg{width:48px;height:48px;flex-basis:48px}#authModal #authTitle{font-size:21px}}
+</style>
+
 <!-- Render LaTeX maths in AI Tutor and chapter explanations. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css" crossorigin="anonymous" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -1662,13 +1686,14 @@ body.sp-dark-blue #sp-display-panel button.sp-theme-choice[aria-pressed=true]{ba
   <div id="chapterContent" class="chapter-content"></div>
   <div class="modal-actions"><button class="btn" onclick="askChapterTutor()">✨ Ask AI Tutor</button><button class="btn primary" onclick="markChapterReviewed()">✓ Mark as reviewed</button></div>
 </div></div>
-<div class="modal open" id="authModal"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="authTitle"><h2 id="authTitle">Welcome to StudyPilot</h2><p class="small" id="authWelcomeText">Log in to continue learning.</p><div class="auth-tabs"><button type="button" id="authTabSignin" class="active" onclick="setAuthMode('signin')">Log in</button><button type="button" id="authTabSignup" onclick="setAuthMode('signup')">Create account</button></div><div class="auth-fields"><div class="field" id="authNameField" style="display:none"><label for="authFullName">Full name</label><input id="authFullName" type="text" maxlength="80" autocomplete="name" placeholder="Your full name"></div><div class="field" id="authClassField" style="display:none"><label for="authClassLevel">Class</label><select id="authClassLevel"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div><div class="field" id="authBoardField" style="display:none"><label for="authBoard">Board</label><select id="authBoard"><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option><option value="State Board">State Board</option><option value="Other">Other</option></select></div><div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="At least 8 characters"></div></div><p class="small auth-helper" id="authPrivacyNote">Use your own email address. Never share your password with anyone.</p><div class="modal-actions"><button class="btn" id="authSubmitBtn" onclick="submitAuth()">Log in</button></div><div class="small" style="margin-top:10px"><button class="btn" style="padding:5px 8px;font-size:11px" onclick="requestPasswordReset()">Forgot password?</button></div><div class="small" id="authMessage" style="margin-top:12px" aria-live="polite"></div></div></div><div class="modal" id="resetPasswordModal"><div class="modal-box"><h2>Set a new password</h2><p class="small">Choose a new password with at least 8 characters.</p><div class="field"><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="New password"></div><div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat new password"></div><div class="modal-actions"><button class="btn" onclick="closeResetPassword()">Cancel</button><button class="btn primary" onclick="updatePassword()">Update password</button></div><div class="small" id="resetMessage" style="margin-top:12px"></div></div></div><div class="toast" id="toast"></div>
+<div class="modal open" id="authModal"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="sp-auth-brand"><svg viewBox="0 0 64 64" role="img" aria-label="StudyPilot logo"><defs><linearGradient id="spLogoGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#347bd5"/><stop offset="1" stop-color="#75c4ff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#spLogoGradient)"/><path d="M13 20c8-3 14-1 19 3 5-4 11-6 19-3v25c-8-2-14 0-19 5-5-5-11-7-19-5V20Z" fill="none" stroke="white" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 23v27M19 27c4-1 7 0 10 2m16-2c-4-1-7 0-10 2" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="m43 12 2.2 4.8L50 19l-4.8 2.2L43 26l-2.2-4.8L36 19l4.8-2.2L43 12Z" fill="#fff"/></svg><span>StudyPilot</span></div><h2 id="authTitle">Welcome to StudyPilot</h2><p class="small" id="authWelcomeText">Log in to continue learning.</p><div class="auth-tabs"><button type="button" id="authTabSignin" class="active" onclick="setAuthMode('signin')">Log in</button><button type="button" id="authTabSignup" onclick="setAuthMode('signup')">Create account</button></div><div class="auth-fields"><div class="field" id="authNameField" style="display:none"><label for="authFullName">Full name</label><input id="authFullName" type="text" maxlength="80" autocomplete="name" placeholder="Your full name"></div><div class="field" id="authClassField" style="display:none"><label for="authClassLevel">Class</label><select id="authClassLevel"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div><div class="field" id="authBoardField" style="display:none"><label for="authBoard">Board</label><select id="authBoard"><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option><option value="State Board">State Board</option><option value="Other">Other</option></select></div><div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="At least 8 characters"></div></div><p class="small auth-helper" id="authPrivacyNote">Use your own email address. Never share your password with anyone.</p><div class="modal-actions"><button class="btn" id="authSubmitBtn" onclick="submitAuth()">Log in</button></div><div class="small" style="margin-top:10px"><button class="btn" style="padding:5px 8px;font-size:11px" onclick="requestPasswordReset()">Forgot password?</button></div><div class="small" id="authMessage" style="margin-top:12px" aria-live="polite"></div><button type="button" id="resendConfirmationBtn" class="btn" style="display:none;margin-top:10px;width:100%" onclick="resendConfirmation()">Resend confirmation email</button></div></div><div class="modal" id="resetPasswordModal"><div class="modal-box"><h2>Set a new password</h2><p class="small">Choose a new password with at least 8 characters.</p><div class="field"><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="New password"></div><div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat new password"></div><div class="modal-actions"><button class="btn" onclick="closeResetPassword()">Cancel</button><button class="btn primary" onclick="updatePassword()">Update password</button></div><div class="small" id="resetMessage" style="margin-top:12px"></div></div></div><div class="toast" id="toast"></div>
 <div class="modal" id="aiModal"><div class="modal-box"><h2>AI Tutor</h2><p class="small" style="line-height:1.6">The AI Tutor is securely connected through the StudyPilot server. Your Gemini API key is never exposed to students.</p><div class="small">Server status: <b id="serverStatus">Checking…</b></div><div class="modal-actions"><button class="btn primary" onclick="testServer()">Test AI Tutor</button><button class="btn" onclick="closeAISetup()">Close</button></div></div></div>
 
 <script>
 try { localStorage.removeItem('studypilotLastEmail'); } catch {}
-const saved=JSON.parse(localStorage.getItem('studypilotState')||'null')||{};
-let aiHistory=JSON.parse(localStorage.getItem('studypilotChat')||'[]');
+function readStartupStorage(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(e){return fallback}}
+const saved=readStartupStorage('studypilotState',{})||{};
+let aiHistory=readStartupStorage('studypilotChat',[]);
 const state={questions:saved.questions||0,correct:saved.correct||0,practiceIndex:0,flashIndex:0,flipped:false,studyMinutes:saved.studyMinutes||0,sessionCount:saved.sessionCount||0,lastStudyDate:saved.lastStudyDate||'',streak:saved.streak||0,heat:saved.heat||Array(56).fill(0)};
 function persist(){localStorage.setItem('studypilotState',JSON.stringify({questions:state.questions,correct:state.correct,studyMinutes:state.studyMinutes,sessionCount:state.sessionCount,lastStudyDate:state.lastStudyDate,streak:state.streak,heat:state.heat}));}
 let questionBank=[];
@@ -2679,7 +2704,8 @@ function closeAuth(){
   if(!accountState.authenticated)return;
   document.getElementById('authModal').classList.remove('open');
 }
-function submitAuth(){return authMode==='signup'?signUp():signIn();}
+async function submitAuth(){const btn=document.getElementById('authSubmitBtn');const msg=document.getElementById('authMessage');if(btn)btn.disabled=true;try{if(authMode==='signup')await signUp();else await signIn()}catch(e){if(msg)msg.textContent='Something went wrong. Please refresh the page and try again.'}finally{if(btn)btn.disabled=false}}
+window.setAuthMode=setAuthMode;window.submitAuth=submitAuth;window.resendConfirmation=resendConfirmation;
 
 async function resendConfirmation(){
   const email=document.getElementById('authEmail').value.trim();
@@ -2874,7 +2900,7 @@ async function signUp(){
   if(!email||!email.includes('@')||password.length<8||password.length>128){
     msg.textContent='Enter a valid email address and a password of at least 8 characters.';return;
   }
-  msg.textContent='Creating your permanent account…';
+  const resend=document.getElementById('resendConfirmationBtn');if(resend)resend.style.display='none';msg.textContent='Creating your account… please wait.';
   try{
     const r=await fetch('/api/auth/signup',{
       method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
@@ -2886,7 +2912,7 @@ async function signUp(){
       await loadAccount();
       if(accountState.authenticated){toast('Your StudyPilot account is ready ✓');return;}
     }
-    msg.textContent=d.message||'Check your email to confirm your account, then log in.';
+    const resend=document.getElementById('resendConfirmationBtn');if(resend)resend.style.display=d.needsConfirmation?'block':'none';msg.textContent=d.message||'Check your email to confirm your account, then log in.';
   }catch(e){msg.textContent='Account service is temporarily unavailable.';}
 }
 
