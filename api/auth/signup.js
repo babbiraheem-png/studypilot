@@ -46,9 +46,21 @@ export default async function handler(req, res) {
   try {
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    const fullName = String(req.body?.full_name || '').trim();
+    const classLevel = String(req.body?.class_level || '');
+    const board = String(req.body?.board || 'CBSE');
 
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       return json(res, 400, { message: 'Enter a valid email address.' });
+    }
+    if (fullName.length < 2 || fullName.length > 80) {
+      return json(res, 400, { message: 'Enter your full name (2–80 characters).' });
+    }
+    if (!/^(6|7|8|9|10|11|12)$/.test(classLevel)) {
+      return json(res, 400, { message: 'Choose a class from 6 to 12.' });
+    }
+    if (!['CBSE','ICSE','State Board','Other'].includes(board)) {
+      return json(res, 400, { message: 'Choose a valid education board.' });
     }
     if (password.length < 8 || password.length > 128) {
       return json(res, 400, { message: 'Choose a password between 8 and 128 characters.' });
@@ -62,7 +74,7 @@ export default async function handler(req, res) {
     const { data, error } = await sb.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: siteUrl }
+      options: { emailRedirectTo: siteUrl, data: { full_name: fullName, class_level: classLevel, board } }
     });
 
     if (error) {
