@@ -117,7 +117,7 @@ export default async function handler(req, res) {
         auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
         global: { headers: { Authorization: `Bearer ${activeAccessToken}` } }
       });
-      const result = await db.from('profiles').select('plan, credits, email').eq('id', user.id).maybeSingle();
+      const result = await db.from('profiles').select('plan, credits, email, full_name, class_level, board, created_at').eq('id', user.id).maybeSingle();
       if (!result.error) profile = result.data;
     } catch {
       // Profiles do not hold authentication credentials. Keep a valid session usable.
@@ -125,7 +125,12 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       authenticated: true,
+      id: user.id,
       email: user.email,
+      full_name: profile?.full_name || user.user_metadata?.full_name || null,
+      class_level: (profile?.class_level ?? Number(user.user_metadata?.class_level)) || null,
+      board: profile?.board || user.user_metadata?.board || 'CBSE',
+      created_at: profile?.created_at || user.created_at || null,
       plan: profile?.plan || 'free',
       credits: Number(profile?.credits ?? 20)
     });
