@@ -2913,7 +2913,7 @@ async function signUp(){
       if(accountState.authenticated){toast('Your StudyPilot account is ready ✓');return;}
     }
     if(resend)resend.style.display=d.needsConfirmation?'block':'none';msg.textContent=d.message||'Check your email to confirm your account, then log in.';
-  }catch(e){msg.textContent='Account service is temporarily unavailable.';}
+  }catch(e){console.error('StudyPilot signup request failed:',e);msg.textContent='Could not complete registration: '+String(e?.message||'connection problem').slice(0,140)+'. Please try again.';}
 }
 
 async function signIn(){
@@ -2934,7 +2934,7 @@ async function signIn(){
     await loadAccount();
     if(accountState.authenticated)toast('Welcome back, '+(accountState.fullName||'student')+' ✓');
     else msg.textContent='Your account was verified, but your profile could not be loaded. Please try again.';
-  }catch(e){msg.textContent='Account service is temporarily unavailable.';}
+  }catch(e){console.error('StudyPilot login request failed:',e);msg.textContent='Could not complete login: '+String(e?.message||'connection problem').slice(0,140)+'. Please try again.';}
 }
 
 async function logout(){
