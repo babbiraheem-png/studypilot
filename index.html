@@ -253,6 +253,15 @@ main{min-width:0;padding:30px;max-width:1540px;width:100%;margin:auto}
 .chapter h3{margin:7px 0;font-size:15px;color:#2b3b52}.practice-classify{display:grid;gap:10px;margin-bottom:16px}.practice-classify-label{font-size:11px;font-weight:850;color:#6d7a89;text-transform:uppercase;letter-spacing:.07em}.practice-category-row{display:flex;gap:8px;flex-wrap:wrap}.practice-category{border:1px solid #dfe6ee;background:#fffdf8;color:#53657a;padding:10px 13px;border-radius:11px;font-weight:780;font-size:12px;transition:.18s ease}.practice-category:hover{transform:translateY(-1px);border-color:#b8cae2}.practice-category.active{background:linear-gradient(135deg,#3578d4,#69a7ee);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(53,120,212,.16)}.chapter p{font-size:12px;color:var(--muted);line-height:1.5}.chapter-action{margin-top:14px;width:100%;text-align:center}.chapter-modal-box{width:min(920px,100%);max-height:90vh;overflow:auto}.chapter-content{display:grid;gap:14px;margin-top:15px}.chapter-section{padding:16px;border:1px solid #e2e8f0;border-radius:14px;background:#fffefa}.chapter-section h3{margin:0 0 9px;font-size:15px;color:#23344c}.chapter-section p{margin:0;color:#53657a;font-size:13px;line-height:1.7}.chapter-section ul{margin:0;padding-left:20px;color:#53657a;font-size:13px;line-height:1.75}.chapter-chip-row{display:flex;gap:7px;flex-wrap:wrap}.chapter-chip{padding:6px 9px;border-radius:999px;background:#edf5ff;border:1px solid #d6e6fa;color:#2e68b2;font-size:11px;font-weight:800}.chapter-question{padding:11px 13px;border-radius:10px;background:#f4f8fd;border:1px solid #dfeaf7;color:#40556d;font-size:13px;margin-top:8px}
 .meter{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-top:12px}
 
+.sp-auth-locked .app > aside,.sp-auth-locked .app > main{visibility:hidden;pointer-events:none}
+.auth-tabs{display:flex;gap:8px;margin:18px 0 16px}
+.auth-tabs button{flex:1;border:1px solid #dce5f0;background:#f7faff;color:#52657d;border-radius:11px;padding:11px;font-weight:800}
+.auth-tabs button.active{background:#eaf3ff;border-color:#9fc2ed;color:#245da9}
+.auth-fields{display:grid;gap:11px}
+.auth-fields .field{margin:0}
+.auth-fields label{display:block;margin-bottom:6px;font-size:12px;font-weight:750;color:#52657d}
+.auth-fields input,.auth-fields select{width:100%;padding:12px;border:1px solid #dce3ec;border-radius:11px;background:#fff;color:#24364e}
+.auth-helper{margin-top:12px;line-height:1.5}
 .modal{position:fixed;inset:0;background:rgba(56,65,82,.30);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);display:none;place-items:center;padding:20px;z-index:20}
 .modal.open{display:grid}.modal-box{width:min(600px,100%);background:#fffdf8;border:1px solid #ddd8cf;border-radius:20px;padding:22px;box-shadow:0 30px 90px rgba(78,91,112,.20)}
 .modal-box h2{margin-top:0;color:#22344d}.field{display:grid;gap:7px;margin:13px 0}
@@ -1653,7 +1662,7 @@ body.sp-dark-blue #sp-display-panel button.sp-theme-choice[aria-pressed=true]{ba
   <div id="chapterContent" class="chapter-content"></div>
   <div class="modal-actions"><button class="btn" onclick="askChapterTutor()">✨ Ask AI Tutor</button><button class="btn primary" onclick="markChapterReviewed()">✓ Mark as reviewed</button></div>
 </div></div>
-<div class="modal" id="authModal"><div class="modal-box"><h2>Welcome to StudyPilot</h2><p class="small" id="authWelcomeText">Sign in or create your account.</p><div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="off" placeholder="Email address"></div><div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="off" placeholder="Your password"></div><div class="small" style="margin-top:8px">For privacy on shared devices, enter your email each time. StudyPilot never saves your password.</div></div><div class="modal-actions"><button class="btn" onclick="closeAuth()">Close</button><button class="btn" onclick="signIn()">Sign in</button><button class="btn primary" onclick="signUp()">Create account</button></div><div class="small" style="margin-top:10px"><button class="btn" style="padding:5px 8px;font-size:11px" onclick="requestPasswordReset()">Forgot password?</button></div><div class="small" id="authMessage" style="margin-top:12px"></div></div></div><div class="modal" id="resetPasswordModal"><div class="modal-box"><h2>Set a new password</h2><p class="small">Choose a new password with at least 8 characters.</p><div class="field"><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="New password"></div><div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat new password"></div><div class="modal-actions"><button class="btn" onclick="closeResetPassword()">Cancel</button><button class="btn primary" onclick="updatePassword()">Update password</button></div><div class="small" id="resetMessage" style="margin-top:12px"></div></div></div><div class="toast" id="toast"></div>
+<div class="modal" id="authModal"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="authTitle"><h2 id="authTitle">Welcome to StudyPilot</h2><p class="small" id="authWelcomeText">Log in to continue learning.</p><div class="auth-tabs"><button type="button" id="authTabSignin" class="active" onclick="setAuthMode('signin')">Log in</button><button type="button" id="authTabSignup" onclick="setAuthMode('signup')">Create account</button></div><div class="auth-fields"><div class="field" id="authNameField" style="display:none"><label for="authFullName">Full name</label><input id="authFullName" type="text" maxlength="80" autocomplete="name" placeholder="Your full name"></div><div class="field" id="authClassField" style="display:none"><label for="authClassLevel">Class</label><select id="authClassLevel"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div><div class="field" id="authBoardField" style="display:none"><label for="authBoard">Board</label><select id="authBoard"><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option><option value="State Board">State Board</option><option value="Other">Other</option></select></div><div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="At least 8 characters"></div></div><p class="small auth-helper" id="authPrivacyNote">Use your own email address. Never share your password with anyone.</p><div class="modal-actions"><button class="btn" id="authSubmitBtn" onclick="submitAuth()">Log in</button></div><div class="small" style="margin-top:10px"><button class="btn" style="padding:5px 8px;font-size:11px" onclick="requestPasswordReset()">Forgot password?</button></div><div class="small" id="authMessage" style="margin-top:12px" aria-live="polite"></div></div></div><div class="modal" id="resetPasswordModal"><div class="modal-box"><h2>Set a new password</h2><p class="small">Choose a new password with at least 8 characters.</p><div class="field"><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="New password"></div><div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat new password"></div><div class="modal-actions"><button class="btn" onclick="closeResetPassword()">Cancel</button><button class="btn primary" onclick="updatePassword()">Update password</button></div><div class="small" id="resetMessage" style="margin-top:12px"></div></div></div><div class="toast" id="toast"></div>
 <div class="modal" id="aiModal"><div class="modal-box"><h2>AI Tutor</h2><p class="small" style="line-height:1.6">The AI Tutor is securely connected through the StudyPilot server. Your Gemini API key is never exposed to students.</p><div class="small">Server status: <b id="serverStatus">Checking…</b></div><div class="modal-actions"><button class="btn primary" onclick="testServer()">Test AI Tutor</button><button class="btn" onclick="closeAISetup()">Close</button></div></div></div>
 
 <script>
@@ -2624,25 +2633,42 @@ function appendMsg(text,user=false){
   wrap.scrollTop=wrap.scrollHeight
 }
 
-const accountState={authenticated:false,plan:'free',credits:20,email:''};
+let authMode='signin';
+const accountState={authenticated:false,id:'',plan:'free',credits:20,email:'',fullName:'',classLevel:null,board:'CBSE'};
 
 function setAccessState(){
-  const gate=document.getElementById('accessGate');
-  const app=document.getElementById('appShell');
-  if(gate)gate.style.display='none';
-  if(app)app.style.display='';
+  const signedIn=Boolean(accountState.authenticated&&accountState.id);
+  document.body.classList.toggle('sp-auth-locked',!signedIn);
+  if(signedIn)closeAuth();
 }
 
-function openAuth(){
-  const emailInput=document.getElementById('authEmail');
-  const welcome=document.getElementById('authWelcomeText');
+function setAuthMode(mode){
+  authMode=mode==='signup'?'signup':'signin';
+  const signup=authMode==='signup';
+  document.getElementById('authNameField').style.display=signup?'block':'none';
+  document.getElementById('authClassField').style.display=signup?'block':'none';
+  document.getElementById('authBoardField').style.display=signup?'block':'none';
+  document.getElementById('authPassword').autocomplete=signup?'new-password':'current-password';
+  document.getElementById('authWelcomeText').textContent=signup?'Create a permanent StudyPilot account to save your learning.':'Log in to continue to your personal learning workspace.';
+  document.getElementById('authSubmitBtn').textContent=signup?'Create my account':'Log in';
+  document.getElementById('authTabSignin').classList.toggle('active',!signup);
+  document.getElementById('authTabSignup').classList.toggle('active',signup);
+  document.getElementById('authMessage').textContent='';
+}
+
+function openAuth(mode='signin'){
   document.getElementById('authMessage').textContent='';
   document.getElementById('authPassword').value='';
-  emailInput.value='';
-  welcome.textContent='Sign in or create your account.';
+  if(mode==='signup')document.getElementById('authFullName').value='';
+  document.getElementById('authEmail').value='';
+  setAuthMode(mode);
   document.getElementById('authModal').classList.add('open');
 }
-function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function closeAuth(){
+  if(!accountState.authenticated)return;
+  document.getElementById('authModal').classList.remove('open');
+}
+function submitAuth(){return authMode==='signup'?signUp():signIn();}
 
 async function resendConfirmation(){
   const email=document.getElementById('authEmail').value.trim();
@@ -2743,6 +2769,7 @@ async function handleAuthCallback(){
 
   // Show recovery UI as soon as the recovery link is recognized.
   // The server session bootstrap happens before the user can submit a password.
+  window.studyPilotRecoveryFlow=Boolean(recovery);
   if(recovery)setTimeout(openResetPassword,80);
 
   if(!accessToken||!refreshToken)return Boolean(recovery);
@@ -2770,36 +2797,23 @@ async function handleAuthCallback(){
 
 function renderAccount(){
   const signedIn=Boolean(accountState.authenticated&&accountState.email);
-
   const name=document.getElementById('studentName');
   const status=document.getElementById('studentStatus');
   const avatar=document.getElementById('accountAvatar');
   const logoutBtn=document.getElementById('logoutBtn');
   const accountAction=document.getElementById('accountAction');
-
-  if(signedIn){
-    const localPart=accountState.email.split('@')[0]||'Student';
-    const displayName=localPart.charAt(0).toUpperCase()+localPart.slice(1);
-    name.textContent=displayName;
-    status.textContent=accountState.email;
-    avatar.textContent=displayName.charAt(0).toUpperCase();
-    if(logoutBtn)logoutBtn.style.display='block';
-    if(accountAction)accountAction.style.display='block';
-    if(accountAction){
-      accountAction.textContent='Log out';
-      accountAction.onclick=logout;
-    }
-  }else{
-    name.textContent='Guest student';
-    status.textContent='Not signed in';
-    avatar.textContent='S';
-    if(logoutBtn)logoutBtn.style.display='none';
-    if(accountAction){
-      accountAction.style.display='block';
-      accountAction.textContent='Log in';
-      accountAction.onclick=openAuth;
-    }
+  const displayName=accountState.fullName || (accountState.email.split('@')[0]||'Student');
+  if(name)name.textContent=signedIn?displayName:'Guest student';
+  if(status)status.textContent=signedIn?accountState.email:'Not signed in';
+  if(avatar)avatar.textContent=signedIn?displayName.charAt(0).toUpperCase():'S';
+  if(logoutBtn)logoutBtn.style.display=signedIn?'block':'none';
+  if(accountAction){
+    accountAction.style.display='block';
+    accountAction.textContent=signedIn?'Log out':'Log in';
+    accountAction.onclick=signedIn?logout:()=>openAuth('signin');
   }
+  const heading=document.querySelector('#dashboard .topbar h1');
+  if(heading)heading.textContent=signedIn?'Good evening, '+displayName+' 👋':'Good evening, student 👋';
 }
 
 async function loadAccount(){
@@ -2808,105 +2822,78 @@ async function loadAccount(){
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d?.authenticated){
       accountState.authenticated=true;
+      accountState.id=d.id||'';
       accountState.plan=d.plan||'free';
       accountState.credits=Number(d.credits??20);
       accountState.email=d.email||'';
+      accountState.fullName=d.full_name||'';
+      accountState.classLevel=Number(d.class_level)||null;
+      accountState.board=d.board||'CBSE';
+      if(accountState.classLevel){
+        const classSelect=document.getElementById('classSelector');
+        if(classSelect)classSelect.value=String(accountState.classLevel);
+      }
     }else{
-      accountState.authenticated=false;
-      accountState.plan='free';
-      accountState.credits=20;
-      accountState.email='';
+      accountState.authenticated=false;accountState.id='';accountState.plan='free';accountState.credits=20;
+      accountState.email='';accountState.fullName='';accountState.classLevel=null;accountState.board='CBSE';
     }
   }catch(e){
-    accountState.authenticated=false;
-    accountState.plan='free';
-    accountState.credits=20;
-    accountState.email='';
+    accountState.authenticated=false;accountState.id='';accountState.plan='free';accountState.credits=20;
+    accountState.email='';accountState.fullName='';accountState.classLevel=null;accountState.board='CBSE';
   }
   renderAccount();
+  setAccessState();
+  if(!accountState.authenticated&&!window.studyPilotRecoveryFlow&&!document.getElementById('authModal').classList.contains('open'))openAuth('signin');
 }
 
 async function signUp(){
+  const fullName=document.getElementById('authFullName').value.trim();
+  const classLevel=document.getElementById('authClassLevel').value;
+  const board=document.getElementById('authBoard').value;
   const email=document.getElementById('authEmail').value.trim();
   const password=document.getElementById('authPassword').value;
   const msg=document.getElementById('authMessage');
-
-  if(!email||!email.includes('@')||password.length<8){
-    msg.textContent='Enter a valid email address and an 8+ character password.';
-    return;
+  if(fullName.length<2||fullName.length>80){
+    msg.textContent='Enter your full name (2–80 characters).';return;
   }
-
-  msg.textContent='Creating your account…';
-
+  if(!email||!email.includes('@')||password.length<8||password.length>128){
+    msg.textContent='Enter a valid email address and a password of at least 8 characters.';return;
+  }
+  msg.textContent='Creating your permanent account…';
   try{
     const r=await fetch('/api/auth/signup',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      credentials:'include',
-      body:JSON.stringify({email,password})
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
+      body:JSON.stringify({email,password,full_name:fullName,class_level:classLevel,board})
     });
     const d=await r.json().catch(()=>({}));
-
-    if(!r.ok){
-      msg.textContent=d.message||'Account creation failed.';
-      return;
-    }
-
+    if(!r.ok){msg.textContent=d.message||'Account creation failed.';return;}
     if(d.authenticated){
-      closeAuth();
       await loadAccount();
-      toast('Account created ✓');
-      return;
+      if(accountState.authenticated){toast('Your StudyPilot account is ready ✓');return;}
     }
-
-    msg.textContent=d.message||'If this email can be registered, check your inbox to confirm the account.';
-    if(d.needsConfirmation){
-      const resendBtn=document.createElement('button');
-      resendBtn.type='button';
-      resendBtn.className='btn';
-      resendBtn.style.cssText='margin-left:6px;padding:5px 8px;font-size:11px';
-      resendBtn.textContent='Resend email';
-      resendBtn.onclick=resendConfirmation;
-      msg.appendChild(document.createTextNode(' '));
-      msg.appendChild(resendBtn);
-    }
-  }catch(e){
-    msg.textContent='Account service is temporarily unavailable.';
-  }
+    msg.textContent=d.message||'Check your email to confirm your account, then log in.';
+  }catch(e){msg.textContent='Account service is temporarily unavailable.';}
 }
 
 async function signIn(){
   const email=document.getElementById('authEmail').value.trim();
   const password=document.getElementById('authPassword').value;
   const msg=document.getElementById('authMessage');
-
   if(!email||!email.includes('@')||!password){
-    msg.textContent='Enter your email address and password.';
-    return;
+    msg.textContent='Enter your email address and password.';return;
   }
-
-  msg.textContent='Signing in…';
-
+  msg.textContent='Logging in…';
   try{
     const r=await fetch('/api/auth/signin',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      credentials:'include',
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
       body:JSON.stringify({email,password})
     });
     const d=await r.json().catch(()=>({}));
-
-    if(!r.ok){
-      msg.textContent=d.message||'Log in failed.';
-      return;
-    }
-
-    closeAuth();
+    if(!r.ok){msg.textContent=d.message||'Log in failed.';return;}
     await loadAccount();
-    toast('Logged in ✓');
-  }catch(e){
-    msg.textContent='Account service is temporarily unavailable.';
-  }
+    if(accountState.authenticated)toast('Welcome back, '+(accountState.fullName||'student')+' ✓');
+    else msg.textContent='Your account was verified, but your profile could not be loaded. Please try again.';
+  }catch(e){msg.textContent='Account service is temporarily unavailable.';}
 }
 
 async function logout(){
@@ -2922,11 +2909,16 @@ async function logout(){
   }
 
   accountState.authenticated=false;
+  accountState.id='';
   accountState.plan='free';
   accountState.credits=20;
   accountState.email='';
+  accountState.fullName='';
+  accountState.classLevel=null;
+  accountState.board='CBSE';
   renderAccount();
   setAccessState();
+  openAuth('signin');
 }
 
 function setAIStatus(){const el=document.getElementById('aiStatus');if(el)el.textContent='AI Tutor · Secure server'}
