@@ -16,20 +16,17 @@ export default async function handler(req, res) {
     return json(res, 503, { message: 'Account service is not configured on the server.' });
   }
 
-  let codeVerifier = null;
   try {
     const email = String(req.body?.email || '').trim().toLowerCase();
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json(res, 400, { message: 'Enter a valid email address.' });
     }
 
-    const storage = {
-      getItem: async key => null,
-      setItem: async (key, value) => { if (key.endsWith('-code-verifier')) codeVerifier = value; },
-      removeItem: async () => {}
-    };
+    // Use the implicit recovery flow because the main StudyPilot page already
+    // handles access_token and refresh_token returned in the URL hash, then
+    // exchanges them server-side for HttpOnly session cookies.
     const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false, flowType: 'pkce', storage }
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false, flowType: 'implicit' }
     });
     const { error } = await sb.auth.resetPasswordForEmail(email, {
       redirectTo: 'https://studypilot-flax.vercel.app/'
@@ -47,9 +44,6 @@ export default async function handler(req, res) {
       return json(res, 200, { message: 'If an account exists for that email, a password reset email has been requested. Check Inbox and Spam.' });
     }
 
-    if (codeVerifier) {
-      res.setHeader('Set-Cookie', 'studypilot_pkce_verifier=' + encodeURIComponent(codeVerifier) + '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600');
-    }
     return json(res, 200, {
       message: 'If an account exists for that email, a password reset email has been requested. Check Inbox and Spam.'
     });
