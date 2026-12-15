@@ -16,6 +16,8 @@ h1{margin:0 0 8px;font-size:30px}.sub{margin:0 0 20px;color:#66758b;line-height:
 .tab.active{background:#fff;color:#1d4ed8;box-shadow:0 1px 4px rgba(20,40,80,.08)}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
 input{width:100%;padding:13px 14px;border:1px solid #cbd7e8;border-radius:12px;font-size:15px;outline:none}input:focus{border-color:#4f8cff;box-shadow:0 0 0 3px rgba(79,140,255,.12)}
+select{width:100%;padding:13px 14px;border:1px solid #cbd7e8;border-radius:12px;font-size:15px;outline:none;background:#fff;color:#202123;min-height:48px}select:focus{border-color:#3578d4;box-shadow:0 0 0 2px rgba(53,120,212,.14)}
+.signup-only[hidden]{display:none!important}
 button.action{width:100%;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:#1d4ed8;color:#fff;margin-top:16px}.secondary{background:#eef3fa;color:#12203a;margin-top:10px}.link{display:inline;background:none;width:auto;padding:0;color:#1d4ed8;font-weight:700;border:0;cursor:pointer}
 .small{font-size:12px;color:#718096;line-height:1.5;margin-top:14px}.msg{min-height:22px;margin-top:12px;font-size:13px;color:#45556d}
 .back{margin-top:18px;text-align:center;font-size:13px}.back a{color:#1d4ed8;text-decoration:none;font-weight:700}
@@ -205,6 +207,28 @@ input:focus{border-color:#111!important;box-shadow:0 0 0 2px rgba(0,0,0,.10)!imp
     <button class="tab" id="signupTab" onclick="setMode('signup')">Create account</button>
   </div>
 
+  <div id="signupFields" class="signup-only" hidden>
+    <label for="fullName">Full name</label>
+    <input id="fullName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name">
+
+    <label for="classLevel">Class</label>
+    <select id="classLevel">
+      <option value="">Choose your class</option>
+      <option value="6">Class 6</option><option value="7">Class 7</option>
+      <option value="8">Class 8</option><option value="9">Class 9</option>
+      <option value="10">Class 10</option><option value="11">Class 11</option>
+      <option value="12">Class 12</option>
+    </select>
+
+    <label for="board">Education board</label>
+    <select id="board">
+      <option value="CBSE">CBSE</option>
+      <option value="ICSE">ICSE</option>
+      <option value="State Board">State Board</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
   <label for="email">Email</label>
   <input id="email" type="email" autocomplete="off" inputmode="email" autocapitalize="none" spellcheck="false" required placeholder="you@example.com" aria-describedby="emailHint">
   <div id="emailHint" class="small" style="text-align:left;margin-top:7px">Use the email address connected to your StudyPilot account.</div>
@@ -251,6 +275,10 @@ function setMode(next){
     : 'Create your free StudyPilot student account.';
   document.getElementById('mainBtn').textContent=login?'Log in':'Create account';
   document.getElementById('forgotBtn').style.display=login?'block':'none';
+  document.getElementById('signupFields').hidden=login;
+  document.getElementById('fullName').required=!login;
+  document.getElementById('classLevel').required=!login;
+  document.getElementById('board').required=!login;
   document.getElementById('password').placeholder=login?'Your password':'At least 8 characters';
   document.getElementById('password').autocomplete=login?'current-password':'new-password';
   document.getElementById('loginTab').classList.toggle('active',login);
@@ -267,6 +295,12 @@ async function submitAuth(){
   if(!email||!email.includes('@')){
     msg.textContent='Enter a valid email address.';
     return;
+  }
+  if(mode==='signup'){
+    const fullName=document.getElementById('fullName').value.trim();
+    const classLevel=document.getElementById('classLevel').value;
+    if(fullName.length<2 || fullName.length>80){msg.textContent='Enter your full name (2–80 characters).';return;}
+    if(!/^(6|7|8|9|10|11|12)$/.test(classLevel)){msg.textContent='Choose your class (6–12).';return;}
   }
   if((mode==='signup' && (password.length<8 || password.length>128)) || (mode==='login' && !password)){
     msg.textContent=mode==='signup'
@@ -286,7 +320,12 @@ async function submitAuth(){
       method:'POST',
       headers:{'Content-Type':'application/json'},
       credentials:'include',
-      body:JSON.stringify({email,password})
+      body:JSON.stringify(mode==='signup'?{
+        email,password,
+        full_name:document.getElementById('fullName').value.trim(),
+        class_level:document.getElementById('classLevel').value,
+        board:document.getElementById('board').value
+      }:{email,password})
     });
     const d=await r.json().catch(()=>({}));
 
