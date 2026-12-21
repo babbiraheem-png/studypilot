@@ -32,7 +32,7 @@ export default async function handler(req, res) {
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false, flowType: 'pkce', storage }
     });
     const { error } = await sb.auth.resetPasswordForEmail(email, {
-      redirectTo: 'https://studypilot-flax.vercel.app/'
+      redirectTo: 'https://studypilot-flax.vercel.app/reset-password.html'
     });
 
     if (error) {
