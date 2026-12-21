@@ -31,8 +31,11 @@ export default async function handler(req, res) {
     if (req.body?.action === 'exchange') {
       const code = String(req.body?.code || '').trim();
       const verifier = getCookie(req, 'studypilot_pkce_verifier');
-      if (!code || !verifier) {
-        return json(res, 401, { message: 'This reset link is invalid or has expired. Request a new reset email.' });
+      if (!code) {
+        return json(res, 401, { message: 'The reset email did not include a verification code. Request a fresh reset email.' });
+      }
+      if (!verifier) {
+        return json(res, 401, { message: 'The recovery session cookie was not saved by the browser. Request a fresh reset email and open it in the same browser.' });
       }
       const recoveryStorage = {
         getItem: async key => key.endsWith('-code-verifier') ? verifier : null,
