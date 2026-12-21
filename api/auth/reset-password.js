@@ -2,6 +2,13 @@ const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 import { createClient } from '@supabase/supabase-js';
 
+
+function getCookie(req, name) {
+  const raw = req.headers.cookie || '';
+  const match = raw.split(';').map(x => x.trim()).find(x => x.startsWith(name + '='));
+  return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+}
+
 function json(res, status, body) {
   res.setHeader('Cache-Control', 'no-store');
   return res.status(status).json(body);
@@ -18,6 +25,36 @@ export default async function handler(req, res) {
 
   let codeVerifier = null;
   try {
+    // Exchange Supabase's one-time PKCE recovery code using the verifier
+    // stored by the reset-email request. This keeps the project within
+    // Vercel Hobby's serverless-function limit.
+    if (req.body?.action === 'exchange') {
+      const code = String(req.body?.code || '').trim();
+      const verifier = getCookie(req, 'studypilot_pkce_verifier');
+      if (!code || !verifier) {
+        return json(res, 401, { message: 'This reset link is invalid or has expired. Request a new reset email.' });
+      }
+      const recoveryStorage = {
+        getItem: async key => key.endsWith('-code-verifier') ? verifier : null,
+        setItem: async () => {},
+        removeItem: async () => {}
+      };
+      const recoveryClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false, flowType: 'pkce', storage: recoveryStorage }
+      });
+      const { data, error } = await recoveryClient.auth.exchangeCodeForSession(code);
+      if (error || !data?.session) {
+        return json(res, 401, { message: 'This reset link could not be verified. Request a fresh reset email.' });
+      }
+      const base = 'Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=1800';
+      res.setHeader('Set-Cookie', [
+        `studypilot_access_token=${encodeURIComponent(data.session.access_token)}; ${base}`,
+        `studypilot_refresh_token=${encodeURIComponent(data.session.refresh_token)}; ${base}`,
+        'studypilot_pkce_verifier=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0'
+      ]);
+      return json(res, 200, { message: 'Reset link verified. You can now choose a new password.' });
+    }
+
     const email = String(req.body?.email || '').trim().toLowerCase();
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json(res, 400, { message: 'Enter a valid email address.' });
